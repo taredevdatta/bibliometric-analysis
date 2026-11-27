@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183f35">
+<meta name="description" content="Bibliometric Analysis 30-hour learning programme: bilingual learner resources, sessions, practicals and research guidance.">
+<title>Bibliometric Analysis | 30-Hour Learning Programme</title>
+<style>
+
+:root{
+ --forest:#183f35;--forest2:#285a4b;--sage:#dfe9df;--ivory:#f7f5ec;
+ --paper:#fffef9;--ink:#24332d;--muted:#66756d;--line:#dce3d9;
+ --gold:#c59a51;--shadow:0 10px 28px rgba(24,63,53,.055);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--ivory);color:var(--ink);
+ font-family:Inter,"Noto Sans Devanagari","Nirmala UI",Mangal,system-ui,sans-serif;
+ line-height:1.75;font-size:16px;
+}
+a{color:inherit}
+.topbar{
+ background:var(--forest);color:#f8f6ed;padding:15px 6vw;
+ display:flex;justify-content:space-between;align-items:center;gap:20px;
+ min-height:62px;font-size:13px;
+}
+.brand{font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.topnav{display:flex;gap:26px;flex-wrap:wrap}
+.topnav a{text-decoration:none;color:#e2ebe4}
+.hero{
+ padding:82px 0 66px;
+ background:radial-gradient(circle at 88% 12%,#dbe6d7 0,transparent 30%),linear-gradient(135deg,#f7f5ec,#edf1e7);
+}
+.wrap{width:min(1120px,88vw);margin:0 auto}
+.eyebrow{color:var(--forest2);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{
+ font-family:Georgia,"Noto Serif Devanagari","Nirmala UI",serif;
+ color:var(--forest);font-weight:600;
+ font-size:clamp(36px,5.2vw,62px);
+ line-height:1.22;letter-spacing:0;
+ max-width:850px;margin:20px 0 22px;
+ overflow-wrap:normal;word-break:normal;
+}
+body.lang-mr h1{
+ font-family:"Noto Serif Devanagari","Nirmala UI",Mangal,serif;
+ font-size:clamp(32px,4.4vw,52px);line-height:1.42;
+ max-width:900px;
+}
+.lead{font-size:18px;line-height:1.9;color:#52645b;max-width:720px;margin:0}
+
+.developer-credit{margin:18px 0 0;color:var(--forest2);font-size:14px;letter-spacing:.01em}
+.developer-credit strong{color:var(--forest);font-weight:800}
+body.lang-mr .developer-credit{font-size:15px;line-height:1.8}
+.hero-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{
+ border:1px solid var(--forest);border-radius:999px;padding:13px 21px;
+ text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;
+ align-items:center;gap:8px;transition:transform .18s ease,background .18s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--forest);color:white}
+.btn.ghost{color:var(--forest);background:transparent}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:52px;max-width:820px}
+.stat{background:rgba(255,254,249,.9);border:1px solid var(--line);border-radius:17px;padding:18px 20px}
+.stat b{display:block;color:var(--forest);font:600 29px Georgia,serif;margin-bottom:2px}
+.stat span{font-size:12px;color:var(--muted)}
+main{padding:54px 0 84px}
+.section-head{
+ display:flex;justify-content:space-between;align-items:end;gap:24px;
+ margin:58px 0 24px;
+}
+.section-head:first-child{margin-top:0}
+h2{font:600 32px/1.25 Georgia,"Noto Serif Devanagari","Nirmala UI",serif;color:var(--forest);margin:0}
+body.lang-mr h2{font-family:"Noto Serif Devanagari","Nirmala UI",Mangal,serif;line-height:1.5;font-size:29px}
+.section-head p{color:var(--muted);margin:8px 0 0;line-height:1.7}
+.overview-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.panel{
+ background:var(--paper);border:1px solid var(--line);border-radius:22px;
+ padding:30px;box-shadow:var(--shadow);
+}
+.unit-list{display:grid;gap:0}
+.unit{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.unit:last-child{border:0;padding-bottom:0}
+.unit:first-child{padding-top:0}
+.unit-no{width:40px;height:40px;border-radius:13px;background:var(--sage);color:var(--forest);display:grid;place-items:center;font-weight:800;font-size:12px}
+.unit strong{display:block;font-size:16px;line-height:1.65;color:var(--forest)}
+.unit small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.hours{font-size:11px;color:var(--forest2);font-weight:800;white-space:nowrap;letter-spacing:.04em}
+.outcomes{padding-left:20px;margin:15px 0 0}
+.outcomes li{margin:12px 0;color:#506158;font-size:15.5px;line-height:1.8}
+.lang-switch{display:inline-flex;background:#e7ece4;padding:5px;border-radius:999px;flex-shrink:0}
+.lang-switch button{border:0;background:transparent;padding:9px 16px;border-radius:999px;color:var(--forest);font-weight:700;cursor:pointer;font:inherit;font-size:13px}
+.lang-switch button.active{background:var(--forest);color:white}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{border:1px solid var(--line);background:white;border-radius:999px;padding:12px 17px;min-width:min(300px,100%);font:inherit;font-size:13px}
+.session-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.session-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.session-card:hover{border-color:#bdcdbf;box-shadow:var(--shadow)}
+.session-head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;border:0;background:transparent;padding:19px;cursor:pointer;color:var(--ink);min-height:90px}
+.session-number{background:var(--forest);color:white;width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:12px}
+.session-title{flex:1;min-width:0}
+.session-title strong{display:block;color:var(--forest);font-size:16px;line-height:1.65;font-weight:700}
+.session-title small{display:block;color:var(--muted);font-size:11px;margin-top:7px}
+.chevron{font-size:20px;color:var(--forest2);transition:transform .2s}
+.session-head[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.session-body{padding:0 20px 20px 75px;font-size:15px;color:#53645b;line-height:1.9}
+.session-body p{margin:5px 0 13px}
+.session-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.video-note{font-size:13px;color:var(--muted);margin-top:8px}.video-link{font-weight:700}
+.small-link{background:#edf2eb;color:var(--forest);padding:9px 13px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700}
+.pending-note{font-size:12px;color:#92713d}
+.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.resource-card{display:flex;align-items:center;gap:15px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;transition:.2s}
+.resource-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#aabcae}
+.file-icon{background:var(--sage);color:var(--forest);font-weight:800;font-size:10px;padding:10px;border-radius:9px}
+.resource-card strong{display:block;font-size:15px;color:var(--forest);line-height:1.5}
+.resource-card small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin-top:4px}
+.download{margin-left:auto;font-size:22px;color:var(--forest);padding-left:8px}
+.note{background:#f1eadb;border-left:3px solid var(--gold);padding:17px 20px;border-radius:0 13px 13px 0;color:#62563e;font-size:13px;line-height:1.8;margin-top:28px}
+.footer{background:var(--forest);color:#e8eee8;padding:30px 0;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+body.lang-mr{font-family:"Noto Sans Devanagari","Nirmala UI",Mangal,system-ui,sans-serif}
+body.lang-mr .unit strong,body.lang-mr .session-title strong{line-height:1.7}
+body.lang-mr .session-body{line-height:1.95}
+body.lang-mr .outcomes li{line-height:1.9}
+body.lang-mr .btn{line-height:1.6}
+.en,.mr{}
+body.lang-mr .en{display:none!important}
+body.lang-en .mr{display:none!important}
+@media(max-width:850px){
+ .wrap{width:min(100% - 36px,680px)}
+ .overview-grid{grid-template-columns:1fr}
+ .session-grid,.resource-grid{grid-template-columns:1fr}
+ .hero{padding:58px 0 48px}
+ .section-head{align-items:flex-start;flex-direction:column;margin-top:46px}
+ .stats{margin-top:38px}
+}
+@media(max-width:560px){
+ .topbar{padding:13px 18px}
+ .topnav{display:none}
+ .hero{padding:48px 0 40px}
+ h1{font-size:36px}
+ body.lang-mr h1{font-size:32px;line-height:1.45}
+ .lead{font-size:15px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat{padding:14px}
+ .panel{padding:21px}
+ .unit{grid-template-columns:40px minmax(0,1fr);gap:12px}
+ .hours{grid-column:2}
+ .session-head{padding:16px;gap:12px}
+ .session-body{padding:0 16px 18px 68px}
+ .search{width:100%;min-width:0}
+ .section-head{gap:14px}
+}
+@media print{
+ .topbar,.hero-row,.controls,.session-actions{display:none}
+ body{background:white}
+ .panel,.session-card{box-shadow:none;break-inside:avoid}
+}
+
+</style>
+</head>
+<body class="lang-en">
+<header class="topbar">
+  <div class="brand">BA · Learning Programme</div>
+  <nav class="topnav"><a href="#overview">Overview</a><a href="#sessions">Sessions</a><a href="#resources">Resources</a></nav>
+  <div>30 HOURS · SIX UNITS</div>
+</header>
+<section class="hero" id="overview">
+  <div class="wrap">
+    <div class="eyebrow en">A structured path from beginner to independent researcher</div>
+    <div class="eyebrow mr">नवशिक्या ते स्वतंत्र संशोधक — टप्प्याटप्प्याने अध्ययन</div>
+    <h1 class="en">Understand the literature.<br>Map the research landscape.</h1>
+    <h1 class="mr">साहित्य समजून घ्या.<br>संशोधनाचा नकाशा तयार करा.</h1>
+    <p class="lead en">A 30-hour practical learning programme in bibliometric analysis, research databases, data preparation, science mapping and scholarly communication.</p>
+    <p class="lead mr">बिब्लिओमेट्रिक विश्लेषण, संशोधन डेटाबेसेस, डेटा तयारी, science mapping आणि संशोधन लेखन यांचा ३० तासांचा प्रात्यक्षिक अभ्यासक्रम.</p>
+    <p class="developer-credit"><span class="en">Course Developer: <strong>Devdatta Tare</strong></span><span class="mr">अभ्यासक्रम विकासक: <strong>Devdatta Tare</strong></span></p>
+    <div class="hero-row">
+      <a class="btn primary" href="#sessions"><span class="en">Explore 30 sessions</span><span class="mr">३० सत्रे पहा</span> ↘</a>
+      <a class="btn ghost" href="#resources"><span class="en">Learning resources</span><span class="mr">अभ्यास साहित्य</span> ↓</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>30</b><span class="en">Learning sessions</span><span class="mr">अध्ययन सत्रे</span></div>
+      <div class="stat"><b>30</b><span class="en">Total hours</span><span class="mr">एकूण तास</span></div>
+      <div class="stat"><b>06</b><span class="en">Course units</span><span class="mr">अभ्यासक्रम घटक</span></div>
+      <div class="stat"><b>02</b><span class="en">Learning languages</span><span class="mr">अध्ययन भाषा</span></div>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <div class="section-head">
+    <div><h2 class="en">Course overview</h2><h2 class="mr">अभ्यासक्रमाचा आढावा</h2><p class="en">Six connected units build practical research capability.</p><p class="mr">सहा घटकांमधून संशोधनासाठी आवश्यक कौशल्यांचा विकास.</p></div>
+    <div class="controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="englishBtn" class="active" type="button">English</button><button id="marathiBtn" type="button">मराठी</button>
+      </div>
+    </div>
+  </div>
+  <div class="overview-grid">
+    <section class="panel">
+      <div class="unit-list">
+        <div class="unit"><span class="unit-no">01</span><span><strong class="en">Foundations of Bibliometric Analysis</strong><strong class="mr">बिब्लिओमेट्रिक विश्लेषणाची मूलतत्त्वे</strong><small>Sessions 1–4</small></span><span class="hours">4 HRS</span></div>
+        <div class="unit"><span class="unit-no">02</span><span><strong class="en">Laws, Indicators & Research Metrics</strong><strong class="mr">नियम, निर्देशांक आणि संशोधन मेट्रिक्स</strong><small>Sessions 5–9</small></span><span class="hours">5 HRS</span></div>
+        <div class="unit"><span class="unit-no">03</span><span><strong class="en">Research Databases & Data Collection</strong><strong class="mr">संशोधन डेटाबेसेस आणि डेटा संकलन</strong><small>Sessions 10–14</small></span><span class="hours">5 HRS</span></div>
+        <div class="unit"><span class="unit-no">04</span><span><strong class="en">Data Preparation & Bibliometric Software</strong><strong class="mr">डेटा तयारी आणि बिब्लिओमेट्रिक सॉफ्टवेअर</strong><small>Sessions 15–18</small></span><span class="hours">4 HRS</span></div>
+        <div class="unit"><span class="unit-no">05</span><span><strong class="en">Analysis Techniques & Visualisation</strong><strong class="mr">विश्लेषण तंत्रे आणि दृश्यांकन</strong><small>Sessions 19–24</small></span><span class="hours">6 HRS</span></div>
+        <div class="unit"><span class="unit-no">06</span><span><strong class="en">Research Design, Interpretation & Publication</strong><strong class="mr">संशोधन रचना, अर्थनिर्णयन आणि प्रकाशन</strong><small>Sessions 25–30</small></span><span class="hours">6 HRS</span></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="eyebrow en">What you will learn</div><div class="eyebrow mr">आपण काय शिकाल</div>
+      <ul class="outcomes en">
+        <li>Frame bibliometric research questions and protocols.</li><li>Search and retrieve scholarly metadata.</li><li>Clean and standardise bibliographic datasets.</li><li>Use VOSviewer and Bibliometrix/Biblioshiny.</li><li>Interpret citation, collaboration and keyword networks.</li><li>Write and report a transparent bibliometric study.</li>
+      </ul>
+      <ul class="outcomes mr">
+        <li>बिब्लिओमेट्रिक संशोधन प्रश्न व प्रोटोकॉल तयार करणे.</li><li>शोध घेऊन शैक्षणिक मेटाडेटा संकलित करणे.</li><li>ग्रंथसूची डेटासेट स्वच्छ व प्रमाणित करणे.</li><li>VOSviewer आणि Bibliometrix/Biblioshiny वापरणे.</li><li>उद्धरण, सहकार्य आणि कीवर्ड नेटवर्क समजून घेणे.</li><li>पारदर्शक संशोधन लेख लिहिणे.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="section-head" id="sessions">
+    <div><h2 class="en">Explore all 30 sessions</h2><h2 class="mr">सर्व ३० सत्रे</h2><p class="en">Select a session to view its learning focus and resources.</p>
+    <p class="en video-note">Each session includes a topic-matched video lesson. Where a standalone lesson was not available, the link opens the closest relevant episode in the Research HUB bibliometrics playlist.</p><p class="mr">अध्ययनाचा केंद्रबिंदू आणि संबंधित साधने पाहण्यासाठी सत्र निवडा.</p></div>
+    <div class="controls"><input id="sessionSearch" class="search" type="search" placeholder="Search sessions / सत्र शोधा" aria-label="Search sessions"></div>
+  </div>
+  <div class="session-grid" id="sessionGrid">
+    
+      <article class="session-card" data-session="1" data-en="introduction to bibliometric analysis" data-mr="ग्रंथसूचीमितीय विश्लेषणाची ओळख">
+        <button class="session-head" aria-expanded="false" aria-controls="session-1">
+          <span class="session-number">01</span>
+          <span class="session-title"><strong class="en">Introduction to Bibliometric Analysis</strong><strong class="mr">ग्रंथसूचीमितीय विश्लेषणाची ओळख</strong><small>1 hour · Unit 1</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-1" hidden>
+          <p class="en">Meaning, scope, purpose and basic workflow.</p><p class="mr">अर्थ, व्याप्ती, उद्देश आणि मूलभूत कार्यप्रवाह.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=wBux-te-uxE" target="_blank" rel="noopener noreferrer" title="Bibliometrics (1): Concepts in literature reviews">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="2" data-en="related disciplines" data-mr="संबंधित अध्ययनशाखा">
+        <button class="session-head" aria-expanded="false" aria-controls="session-2">
+          <span class="session-number">02</span>
+          <span class="session-title"><strong class="en">Related Disciplines</strong><strong class="mr">संबंधित अध्ययनशाखा</strong><small>1 hour · Unit 1</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-2" hidden>
+          <p class="en">Bibliometrics, scientometrics, informetrics, webometrics and altmetrics.</p><p class="mr">बिब्लिओमेट्रिक्स, सायंटोमेट्रिक्स, इन्फॉर्मेट्रिक्स, वेबोमेट्रिक्स आणि अल्टमेट्रिक्स.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=86IkvvCY0y0" target="_blank" rel="noopener noreferrer" title="Bibliometrics, Scientometrics, Webometrics & Altmetrics">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="3" data-en="bibliometric analysis vs other reviews" data-mr="इतर साहित्य समीक्षांशी तुलना">
+        <button class="session-head" aria-expanded="false" aria-controls="session-3">
+          <span class="session-number">03</span>
+          <span class="session-title"><strong class="en">Bibliometric Analysis vs Other Reviews</strong><strong class="mr">इतर साहित्य समीक्षांशी तुलना</strong><small>1 hour · Unit 1</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-3" hidden>
+          <p class="en">Bibliometric analysis, systematic review, meta-analysis and narrative review.</p><p class="mr">बिब्लिओमेट्रिक विश्लेषण, पद्धतशीर साहित्य समीक्षा, मेटा-विश्लेषण आणि कथनात्मक समीक्षा.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=65wkT6PyxIA" target="_blank" rel="noopener noreferrer" title="Systematic Literature Review, Meta Analysis and PRISMA 2020">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="4" data-en="applications and research questions" data-mr="उपयोजन आणि संशोधन प्रश्न">
+        <button class="session-head" aria-expanded="false" aria-controls="session-4">
+          <span class="session-number">04</span>
+          <span class="session-title"><strong class="en">Applications and Research Questions</strong><strong class="mr">उपयोजन आणि संशोधन प्रश्न</strong><small>1 hour · Unit 1</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-4" hidden>
+          <p class="en">Applications in commerce, management, economics and social sciences; framing questions.</p><p class="mr">वाणिज्य, व्यवस्थापन, अर्थशास्त्र व सामाजिक शास्त्रांतील उपयोग; संशोधन प्रश्नांची मांडणी.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=3" target="_blank" rel="noopener noreferrer" title="Research HUB episode 3: From method to outcome">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="5" data-en="introduction to bibliometric laws" data-mr="बिब्लिओमेट्रिक नियमांची ओळख">
+        <button class="session-head" aria-expanded="false" aria-controls="session-5">
+          <span class="session-number">05</span>
+          <span class="session-title"><strong class="en">Introduction to Bibliometric Laws</strong><strong class="mr">बिब्लिओमेट्रिक नियमांची ओळख</strong><small>1 hour · Unit 2</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-5" hidden>
+          <p class="en">Bradford’s, Lotka’s and Zipf’s laws: concepts and applications.</p><p class="mr">ब्रॅडफोर्ड, लॉटका आणि झिप्फ नियम: संकल्पना व उपयोग.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=kB6I6dA7y3w" target="_blank" rel="noopener noreferrer" title="Bibliometric Laws Explained: Lotka, Bradford and Zipf">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="6" data-en="bradford’s and lotka’s laws" data-mr="ब्रॅडफोर्ड आणि लॉटका नियम">
+        <button class="session-head" aria-expanded="false" aria-controls="session-6">
+          <span class="session-number">06</span>
+          <span class="session-title"><strong class="en">Bradford’s and Lotka’s Laws</strong><strong class="mr">ब्रॅडफोर्ड आणि लॉटका नियम</strong><small>1 hour · Unit 2</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-6" hidden>
+          <p class="en">Zones, scattering, author productivity and numerical applications.</p><p class="mr">झोन, साहित्याचे विखुरलेपण, लेखक उत्पादकता आणि संख्यात्मक उदाहरणे.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=kB6I6dA7y3w" target="_blank" rel="noopener noreferrer" title="Bibliometric Laws Explained: Lotka, Bradford and Zipf">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="7" data-en="zipf’s law and citation analysis" data-mr="झिप्फ नियम आणि उद्धरण विश्लेषण">
+        <button class="session-head" aria-expanded="false" aria-controls="session-7">
+          <span class="session-number">07</span>
+          <span class="session-title"><strong class="en">Zipf’s Law and Citation Analysis</strong><strong class="mr">झिप्फ नियम आणि उद्धरण विश्लेषण</strong><small>1 hour · Unit 2</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-7" hidden>
+          <p class="en">Rank-frequency relationship and citation analysis fundamentals.</p><p class="mr">रँक-फ्रिक्वेन्सी संबंध आणि उद्धरण विश्लेषणाची मूलतत्त्वे.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=7" target="_blank" rel="noopener noreferrer" title="Research HUB episode 7: Citation analysis using HistCite">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="8" data-en="author and journal metrics" data-mr="लेखक आणि नियतकालिक मेट्रिक्स">
+        <button class="session-head" aria-expanded="false" aria-controls="session-8">
+          <span class="session-number">08</span>
+          <span class="session-title"><strong class="en">Author and Journal Metrics</strong><strong class="mr">लेखक आणि नियतकालिक मेट्रिक्स</strong><small>1 hour · Unit 2</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-8" hidden>
+          <p class="en">h-index, g-index, i10-index, Impact Factor, CiteScore and SJR.</p><p class="mr">h-index, g-index, i10-index, Impact Factor, CiteScore आणि SJR.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=iAAvmv32a3k" target="_blank" rel="noopener noreferrer" title="h-index, i10-index and g-index explained">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="9" data-en="relational bibliometric techniques" data-mr="संबंधाधारित बिब्लिओमेट्रिक तंत्रे">
+        <button class="session-head" aria-expanded="false" aria-controls="session-9">
+          <span class="session-number">09</span>
+          <span class="session-title"><strong class="en">Relational Bibliometric Techniques</strong><strong class="mr">संबंधाधारित बिब्लिओमेट्रिक तंत्रे</strong><small>1 hour · Unit 2</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-9" hidden>
+          <p class="en">Co-authorship, co-citation, bibliographic coupling and keyword co-occurrence.</p><p class="mr">सहलेखन, सह-उद्धरण, ग्रंथसूची संलग्नता आणि कीवर्ड सह-घटना.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=13" target="_blank" rel="noopener noreferrer" title="Research HUB episode 13: Co-citation analysis using R">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="10" data-en="research databases" data-mr="संशोधन डेटाबेसेस">
+        <button class="session-head" aria-expanded="false" aria-controls="session-10">
+          <span class="session-number">10</span>
+          <span class="session-title"><strong class="en">Research Databases</strong><strong class="mr">संशोधन डेटाबेसेस</strong><small>1 hour · Unit 3</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-10" hidden>
+          <p class="en">Scopus, Web of Science, Dimensions, OpenAlex, Crossref and Google Scholar.</p><p class="mr">Scopus, Web of Science, Dimensions, OpenAlex, Crossref आणि Google Scholar.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=4" target="_blank" rel="noopener noreferrer" title="Research HUB episode 4: Database selection and software">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="11" data-en="developing search strategies" data-mr="शोध धोरण तयार करणे">
+        <button class="session-head" aria-expanded="false" aria-controls="session-11">
+          <span class="session-number">11</span>
+          <span class="session-title"><strong class="en">Developing Search Strategies</strong><strong class="mr">शोध धोरण तयार करणे</strong><small>1 hour · Unit 3</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-11" hidden>
+          <p class="en">Keywords, Boolean operators, truncation, phrase and field searching.</p><p class="mr">कीवर्ड, Boolean operators, truncation, phrase आणि field searching.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=4" target="_blank" rel="noopener noreferrer" title="Research HUB episode 4: Database selection and software">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="12" data-en="advanced searching and filtering" data-mr="प्रगत शोध आणि फिल्टरिंग">
+        <button class="session-head" aria-expanded="false" aria-controls="session-12">
+          <span class="session-number">12</span>
+          <span class="session-title"><strong class="en">Advanced Searching and Filtering</strong><strong class="mr">प्रगत शोध आणि फिल्टरिंग</strong><small>1 hour · Unit 3</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-12" hidden>
+          <p class="en">Publication year, document type, language, subject area and eligibility criteria.</p><p class="mr">प्रकाशन वर्ष, दस्तऐवज प्रकार, भाषा, विषयक्षेत्र आणि पात्रता निकष.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=wRGaMCY8hY4" target="_blank" rel="noopener noreferrer" title="Extracting bibliographic data from Web of Science">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="13" data-en="exporting bibliographic data" data-mr="ग्रंथसूची डेटा निर्यात">
+        <button class="session-head" aria-expanded="false" aria-controls="session-13">
+          <span class="session-number">13</span>
+          <span class="session-title"><strong class="en">Exporting Bibliographic Data</strong><strong class="mr">ग्रंथसूची डेटा निर्यात</strong><small>1 hour · Unit 3</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-13" hidden>
+          <p class="en">Metadata and CSV, RIS, BibTeX and plain-text formats.</p><p class="mr">Metadata तसेच CSV, RIS, BibTeX आणि plain-text स्वरूप.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=wRGaMCY8hY4" target="_blank" rel="noopener noreferrer" title="Extracting bibliographic data from Web of Science">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="14" data-en="screening and dataset formation" data-mr="छाननी आणि अंतिम डेटासेट निर्मिती">
+        <button class="session-head" aria-expanded="false" aria-controls="session-14">
+          <span class="session-number">14</span>
+          <span class="session-title"><strong class="en">Screening and Dataset Formation</strong><strong class="mr">छाननी आणि अंतिम डेटासेट निर्मिती</strong><small>1 hour · Unit 3</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-14" hidden>
+          <p class="en">Duplicates, record verification, merging and appropriate PRISMA reporting.</p><p class="mr">डुप्लिकेट नोंदी, पडताळणी, डेटा एकत्रीकरण आणि योग्य PRISMA अहवाल.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=65wkT6PyxIA" target="_blank" rel="noopener noreferrer" title="Systematic Literature Review, Meta Analysis and PRISMA 2020">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="15" data-en="bibliographic metadata and data cleaning" data-mr="ग्रंथसूची मेटाडेटा आणि डेटा स्वच्छता">
+        <button class="session-head" aria-expanded="false" aria-controls="session-15">
+          <span class="session-number">15</span>
+          <span class="session-title"><strong class="en">Bibliographic Metadata and Data Cleaning</strong><strong class="mr">ग्रंथसूची मेटाडेटा आणि डेटा स्वच्छता</strong><small>1 hour · Unit 4</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-15" hidden>
+          <p class="en">Data structures, missing values, inconsistent records and standardisation.</p><p class="mr">डेटा संरचना, गहाळ मूल्ये, विसंगत नोंदी आणि मानकीकरण.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=D8zhOKYYxak" target="_blank" rel="noopener noreferrer" title="VOSviewer in detail: data cleaning and thesaurus file">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="16" data-en="author and keyword standardisation" data-mr="लेखक आणि कीवर्ड मानकीकरण">
+        <button class="session-head" aria-expanded="false" aria-controls="session-16">
+          <span class="session-number">16</span>
+          <span class="session-title"><strong class="en">Author and Keyword Standardisation</strong><strong class="mr">लेखक आणि कीवर्ड मानकीकरण</strong><small>1 hour · Unit 4</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-16" hidden>
+          <p class="en">Author disambiguation, institution names and thesaurus files.</p><p class="mr">लेखक ओळख-निराकरण, संस्थांची नावे आणि thesaurus फाइल्स.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=D8zhOKYYxak" target="_blank" rel="noopener noreferrer" title="VOSviewer in detail: data cleaning and thesaurus file">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="17" data-en="vosviewer practical" data-mr="vosviewer प्रात्यक्षिक">
+        <button class="session-head" aria-expanded="false" aria-controls="session-17">
+          <span class="session-number">17</span>
+          <span class="session-title"><strong class="en">VOSviewer Practical</strong><strong class="mr">VOSviewer प्रात्यक्षिक</strong><small>1 hour · Unit 4</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-17" hidden>
+          <p class="en">Installation, data import, network, overlay and density visualisation.</p><p class="mr">इन्स्टॉलेशन, डेटा आयात, नेटवर्क, ओव्हरले आणि डेन्सिटी व्हिज्युअलायझेशन.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=D8zhOKYYxak" target="_blank" rel="noopener noreferrer" title="VOSviewer in detail tutorial">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="18" data-en="bibliometrix and biblioshiny practical" data-mr="bibliometrix आणि biblioshiny प्रात्यक्षिक">
+        <button class="session-head" aria-expanded="false" aria-controls="session-18">
+          <span class="session-number">18</span>
+          <span class="session-title"><strong class="en">Bibliometrix and Biblioshiny Practical</strong><strong class="mr">Bibliometrix आणि Biblioshiny प्रात्यक्षिक</strong><small>1 hour · Unit 4</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-18" hidden>
+          <p class="en">R setup, Biblioshiny, data import, descriptive analysis and science mapping.</p><p class="mr">R सेटअप, Biblioshiny, डेटा आयात, वर्णनात्मक विश्लेषण आणि science mapping.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=9YwVhFEovCA" target="_blank" rel="noopener noreferrer" title="The Biblioshiny App for Non-Coders">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="19" data-en="performance analysis" data-mr="कार्यक्षमता विश्लेषण">
+        <button class="session-head" aria-expanded="false" aria-controls="session-19">
+          <span class="session-number">19</span>
+          <span class="session-title"><strong class="en">Performance Analysis</strong><strong class="mr">कार्यक्षमता विश्लेषण</strong><small>1 hour · Unit 5</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-19" hidden>
+          <p class="en">Annual production, productive authors, journals, institutions and countries.</p><p class="mr">वार्षिक प्रकाशन, उत्पादक लेखक, नियतकालिके, संस्था आणि देश.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=9YwVhFEovCA" target="_blank" rel="noopener noreferrer" title="Biblioshiny: descriptive analysis and visual outputs">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="20" data-en="citation analysis" data-mr="उद्धरण विश्लेषण">
+        <button class="session-head" aria-expanded="false" aria-controls="session-20">
+          <span class="session-number">20</span>
+          <span class="session-title"><strong class="en">Citation Analysis</strong><strong class="mr">उद्धरण विश्लेषण</strong><small>1 hour · Unit 5</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-20" hidden>
+          <p class="en">Most-cited documents, global and local citations and indicators.</p><p class="mr">सर्वाधिक उद्धृत दस्तऐवज, जागतिक व स्थानिक उद्धरणे आणि निर्देशांक.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=7" target="_blank" rel="noopener noreferrer" title="Research HUB episode 7: Citation analysis using HistCite">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="21" data-en="co-authorship and collaboration networks" data-mr="सहलेखन आणि सहकार्य नेटवर्क">
+        <button class="session-head" aria-expanded="false" aria-controls="session-21">
+          <span class="session-number">21</span>
+          <span class="session-title"><strong class="en">Co-authorship and Collaboration Networks</strong><strong class="mr">सहलेखन आणि सहकार्य नेटवर्क</strong><small>1 hour · Unit 5</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-21" hidden>
+          <p class="en">Author, institutional and international collaboration; counting methods.</p><p class="mr">लेखक, संस्थात्मक व आंतरराष्ट्रीय सहकार्य; मोजणी पद्धती.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=D8zhOKYYxak" target="_blank" rel="noopener noreferrer" title="VOSviewer: network maps and interpretation">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="22" data-en="co-citation and bibliographic coupling" data-mr="सह-उद्धरण आणि ग्रंथसूची संलग्नता">
+        <button class="session-head" aria-expanded="false" aria-controls="session-22">
+          <span class="session-number">22</span>
+          <span class="session-title"><strong class="en">Co-citation and Bibliographic Coupling</strong><strong class="mr">सह-उद्धरण आणि ग्रंथसूची संलग्नता</strong><small>1 hour · Unit 5</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-22" hidden>
+          <p class="en">Intellectual relationships and network interpretation.</p><p class="mr">बौद्धिक संबंध आणि नेटवर्कचे अर्थनिर्णयन.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=HsNFwsLOatY" target="_blank" rel="noopener noreferrer" title="Bibliometrix in R: citation and co-citation analysis">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="23" data-en="keyword co-occurrence and clustering" data-mr="कीवर्ड सह-घटना आणि क्लस्टरिंग">
+        <button class="session-head" aria-expanded="false" aria-controls="session-23">
+          <span class="session-number">23</span>
+          <span class="session-title"><strong class="en">Keyword Co-occurrence and Clustering</strong><strong class="mr">कीवर्ड सह-घटना आणि क्लस्टरिंग</strong><small>1 hour · Unit 5</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-23" hidden>
+          <p class="en">Keyword networks, thresholds, clusters and interpretation.</p><p class="mr">कीवर्ड नेटवर्क, थ्रेशोल्ड, क्लस्टर्स आणि अर्थनिर्णयन.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=fzOOsu8m5vA" target="_blank" rel="noopener noreferrer" title="Bibliometrix tutorial: co-occurrence network and keyword analysis">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="24" data-en="thematic mapping and evolution" data-mr="थीमॅटिक मॅपिंग आणि उत्क्रांती">
+        <button class="session-head" aria-expanded="false" aria-controls="session-24">
+          <span class="session-number">24</span>
+          <span class="session-title"><strong class="en">Thematic Mapping and Evolution</strong><strong class="mr">थीमॅटिक मॅपिंग आणि उत्क्रांती</strong><small>1 hour · Unit 5</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-24" hidden>
+          <p class="en">Centrality, density, motor, basic, niche and emerging/declining themes.</p><p class="mr">Centrality, density, motor, basic, niche आणि emerging/declining themes.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=jBb1iha6-sg" target="_blank" rel="noopener noreferrer" title="Biblioshiny: Three Fields Plot">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="25" data-en="designing a bibliometric study" data-mr="बिब्लिओमेट्रिक अभ्यासाची रचना">
+        <button class="session-head" aria-expanded="false" aria-controls="session-25">
+          <span class="session-number">25</span>
+          <span class="session-title"><strong class="en">Designing a Bibliometric Study</strong><strong class="mr">बिब्लिओमेट्रिक अभ्यासाची रचना</strong><small>1 hour · Unit 6</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-25" hidden>
+          <p class="en">Topic, research problem, objectives, questions and analytical methods.</p><p class="mr">विषय, संशोधन समस्या, उद्दिष्टे, प्रश्न आणि विश्लेषण पद्धती.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=2" target="_blank" rel="noopener noreferrer" title="Research HUB episode 2: Steps in Bibliometric Analysis">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="26" data-en="developing a research protocol" data-mr="संशोधन प्रोटोकॉल तयार करणे">
+        <button class="session-head" aria-expanded="false" aria-controls="session-26">
+          <span class="session-number">26</span>
+          <span class="session-title"><strong class="en">Developing a Research Protocol</strong><strong class="mr">संशोधन प्रोटोकॉल तयार करणे</strong><small>1 hour · Unit 6</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-26" hidden>
+          <p class="en">Database, search strings, timeframe, criteria, screening and reporting.</p><p class="mr">डेटाबेस, शोधसूत्र, कालावधी, निकष, छाननी आणि अहवाललेखन.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=65wkT6PyxIA" target="_blank" rel="noopener noreferrer" title="PRISMA 2020 and systematic review screening">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="27" data-en="interpretation of bibliometric findings" data-mr="बिब्लिओमेट्रिक निष्कर्षांचे अर्थनिर्णयन">
+        <button class="session-head" aria-expanded="false" aria-controls="session-27">
+          <span class="session-number">27</span>
+          <span class="session-title"><strong class="en">Interpretation of Bibliometric Findings</strong><strong class="mr">बिब्लिओमेट्रिक निष्कर्षांचे अर्थनिर्णयन</strong><small>1 hour · Unit 6</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-27" hidden>
+          <p class="en">Publication trends, networks, clusters, themes and evidence-based conclusions.</p><p class="mr">प्रकाशन प्रवाह, नेटवर्क, क्लस्टर्स, थीम्स आणि पुराव्याधारित निष्कर्ष.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=D8zhOKYYxak" target="_blank" rel="noopener noreferrer" title="VOSviewer: interpreting maps and networks">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="28" data-en="research gaps and future directions" data-mr="संशोधनातील पोकळ्या आणि भविष्यातील दिशा">
+        <button class="session-head" aria-expanded="false" aria-controls="session-28">
+          <span class="session-number">28</span>
+          <span class="session-title"><strong class="en">Research Gaps and Future Directions</strong><strong class="mr">संशोधनातील पोकळ्या आणि भविष्यातील दिशा</strong><small>1 hour · Unit 6</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-28" hidden>
+          <p class="en">Under-researched areas, conceptual and methodological gaps.</p><p class="mr">कमी अभ्यासलेली क्षेत्रे, संकल्पनात्मक व पद्धतशास्त्रीय पोकळ्या.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=jBb1iha6-sg" target="_blank" rel="noopener noreferrer" title="Biblioshiny: Three Fields Plot and thematic relationships">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="29" data-en="writing a bibliometric research paper" data-mr="बिब्लिओमेट्रिक संशोधन लेखन">
+        <button class="session-head" aria-expanded="false" aria-controls="session-29">
+          <span class="session-number">29</span>
+          <span class="session-title"><strong class="en">Writing a Bibliometric Research Paper</strong><strong class="mr">बिब्लिओमेट्रिक संशोधन लेखन</strong><small>1 hour · Unit 6</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-29" hidden>
+          <p class="en">Title, abstract, methodology, results, discussion, figures and references.</p><p class="mr">शीर्षक, सारांश, पद्धती, निष्कर्ष, चर्चा, आकृत्या आणि संदर्भ.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/playlist?list=PLQ45kJKYgpbmhyO9dIXe2ur2evFRQA5_U&index=3" target="_blank" rel="noopener noreferrer" title="Research HUB episode 3: From method to outcome">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="session-card" data-session="30" data-en="publication, ethics and final presentation" data-mr="प्रकाशन, नैतिकता आणि अंतिम सादरीकरण">
+        <button class="session-head" aria-expanded="false" aria-controls="session-30">
+          <span class="session-number">30</span>
+          <span class="session-title"><strong class="en">Publication, Ethics and Final Presentation</strong><strong class="mr">प्रकाशन, नैतिकता आणि अंतिम सादरीकरण</strong><small>1 hour · Unit 6</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <div class="session-body" id="session-30" hidden>
+          <p class="en">Journal selection, research ethics, citation integrity and presentation.</p><p class="mr">नियतकालिक निवड, संशोधन नैतिकता, citation integrity आणि सादरीकरण.</p>
+          <div class="session-actions">
+            <a class="small-link" href="#resources">Study material <span class="en">↗</span><span class="mr">अभ्यास साहित्य ↗</span></a>
+            <a class="small-link video-link" href="https://www.youtube.com/watch?v=JrYtgWzn0F8" target="_blank" rel="noopener noreferrer" title="Research writing and publication guidance">Watch video lesson ↗</a>
+          </div>
+        </div>
+      </article>
+  </div>
+
+  <div class="section-head" id="resources">
+    <div><h2 class="en">Learning resources</h2><h2 class="mr">अभ्यास साहित्य</h2><p class="en">PDF learning resources, practical guides and software-ready practice data.</p><p class="mr">PDF अभ्यास साहित्य, प्रात्यक्षिक मार्गदर्शिका आणि सॉफ्टवेअर सरावासाठी डेटा.</p></div>
+  </div>
+  <div class="resource-grid">
+<a class="resource-card" href="assets/01_VOSviewer_Practical_Manual.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>VOSviewer Practical Manual</strong><small>VOSviewer installation, data import, network maps and visualisation.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/02_Biblioshiny_Practical_Manual.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>Biblioshiny Practical Manual</strong><small>R, Bibliometrix, Biblioshiny and science mapping workflow.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/03_Unitwise_Quiz_Answer_Keys.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>Unit-wise Quiz Answer Keys</strong><small>Model answers for the six unit-wise quizzes.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/04_Assignment_Evaluation_Rubrics.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>Assignment Evaluation Rubrics</strong><small>Evaluation criteria and feedback templates.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/05_Complete_Worked_Research_Paper.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>Complete Worked Research Paper</strong><small>A full teaching example using clearly labelled synthetic results.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/06_Consolidated_Learner_Handbook.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>Consolidated Learner Handbook</strong><small>Six units, 30 sessions, concepts, workflow and glossary.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/07_Solved_Numerical_Problem_Booklet.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>Solved Numerical Problem Booklet</strong><small>Worked examples for Bradford, Lotka, Zipf and citation indicators.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/08_Practice_Dataset_Guide.pdf" download>
+      <span class="file-icon">PDF</span>
+      <span><strong>Practice Dataset Guide</strong><small>Guide to the CSV practice dataset and software-use cautions.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="Bibliometric_Analysis_All_Learning_Resources_PDF.zip" download>
+      <span class="file-icon">ZIP</span>
+      <span><strong>Download all PDF resources</strong><small>One ZIP containing all eight PDF learning resources.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+<a class="resource-card" href="assets/Bibliometric_Analysis_Practice_Datasets.zip" download>
+      <span class="file-icon">DATA</span>
+      <span><strong>Download practice data files</strong><small>Machine-readable CSV files for hands-on practice.</small></span>
+      <span class="download" aria-hidden="true">↓</span>
+    </a>
+  </div>
+  <div class="note">
+    <strong class="en">Website setup note:</strong><strong class="mr">वेबसाइट सेटअप सूचना:</strong>
+    <span class="en">This version links to black-and-white PDF editions of the learning resources. Each PDF uses justified body paragraphs and carries the course title in the header and “Course Developer: Devdatta Tare” in the footer. The practice-data ZIP is retained separately because CSV files must remain machine-readable for VOSviewer/R exercises. For GitHub Pages, keep the supplied assets folder beside index.html.</span>
+    <span class="mr">या आवृत्तीत अभ्यास साहित्याच्या black-and-white PDF आवृत्त्या जोडल्या आहेत. प्रत्येक PDF मध्ये justified मजकूर, header मध्ये अभ्यासक्रमाचे नाव आणि footer मध्ये “Course Developer: Devdatta Tare” आहे. CSV फाइल्स सॉफ्टवेअरमध्ये वापरण्यासाठी machine-readable राहाव्यात म्हणून सराव डेटाचा ZIP स्वतंत्र ठेवला आहे. GitHub Pages साठी index.html सोबत assets फोल्डरही अपलोड करा.</span>
+  </div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>Bibliometric Analysis · 30-Hour Learning Programme</span><span>Course Developer: Devdatta Tare · English / मराठी</span></div></footer>
+<script>
+const body=document.body;
+const enBtn=document.getElementById('englishBtn'), mrBtn=document.getElementById('marathiBtn');
+function setLang(lang){body.classList.toggle('lang-en',lang==='en');body.classList.toggle('lang-mr',lang==='mr');enBtn.classList.toggle('active',lang==='en');mrBtn.classList.toggle('active',lang==='mr');document.documentElement.lang=lang==='mr'?'mr':'en';}
+enBtn.addEventListener('click',()=>setLang('en'));mrBtn.addEventListener('click',()=>setLang('mr'));
+document.querySelectorAll('.session-head').forEach(btn=>btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));document.getElementById(btn.getAttribute('aria-controls')).hidden=open;}));
+document.getElementById('sessionSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.session-card').forEach(card=>{card.hidden=!!q&&!card.dataset.en.includes(q)&&!card.dataset.mr.includes(q)&&!card.textContent.toLowerCase().includes(q);});});
+</script>
+</body></html>
